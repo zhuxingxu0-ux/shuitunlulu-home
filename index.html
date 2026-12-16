@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水豚噜噜的圣诞树 · shuitunlulu.loc.cc</title>
+<meta name="description" content="水豚噜噜的小窝，ac 的终身域名主页。">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;overflow:hidden;
+    font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(120% 90% at 50% 0%,#123a2a 0%,#0a2418 55%,#06170f 100%);color:#fff6dd;text-align:center}
+  .snow{position:fixed;inset:0;pointer-events:none}
+  .snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110svh) translateX(30px)}}
+  .tree{position:relative;width:min(72vw,340px);margin:0 auto}
+  .star{font-size:44px;line-height:1;filter:drop-shadow(0 0 14px #ffd94d);animation:twinkle 1.6s ease-in-out infinite alternate}
+  @keyframes twinkle{from{transform:scale(1)}to{transform:scale(1.18) rotate(8deg)}}
+  .layer{margin:-6px auto 0;width:0;height:0;border-left:solid transparent;border-right:solid transparent}
+  .l1{border-left-width:52px;border-right-width:52px;border-bottom:86px solid #1d6b45}
+  .l2{border-left-width:82px;border-right-width:82px;border-bottom:110px solid #185c3a}
+  .l3{border-left-width:118px;border-right-width:118px;border-bottom:138px solid #124c30}
+  .trunk{width:34px;height:44px;margin:-2px auto 0;background:linear-gradient(#7a4a22,#5b3517);border-radius:4px}
+  .lights{position:absolute;inset:38px 0 40px;pointer-events:none}
+  .lights i{position:absolute;width:11px;height:11px;border-radius:50%;animation:blink 1.1s ease-in-out infinite alternate}
+  @keyframes blink{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.25)}}
+  h1{margin:18px 0 6px;font-size:clamp(26px,6vw,40px);letter-spacing:.04em}
+  p{margin:0;opacity:.85;font-size:15px}
+  .domain{margin-top:14px;display:inline-block;padding:7px 16px;border:1px solid #ffd94d66;border-radius:999px;color:#ffd94d;font-size:14px}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main>
+  <div class="tree">
+    <div class="star">⭐</div>
+    <div class="layer l1"></div>
+    <div class="layer l2"></div>
+    <div class="layer l3"></div>
+    <div class="trunk"></div>
+    <div class="lights" id="lights"></div>
+  </div>
+  <h1>🎄 水豚噜噜的圣诞树</h1>
+  <p>南瓜头噜噜住在这里，祝 ac 圣诞快乐</p>
+  <span class="domain">shuitunlulu.loc.cc · 终身域名</span>
+</main>
+<script>
+  const colors=['#ff5a5a','#ffd94d','#5ac8ff','#ff9de2','#8dff7a'];
+  const lights=document.getElementById('lights');
+  for(let i=0;i<42;i++){
+    const y=Math.random(), spread=18+y*130, x=170+(Math.random()*2-1)*spread;
+    const d=document.createElement('i');
+    d.style.left=x+'px'; d.style.top=(y*300)+'px';
+    const c=colors[i%colors.length];
+    d.style.background=c; d.style.boxShadow='0 0 12px 3px '+c;
+    d.style.animationDelay=(Math.random()*1.1)+'s';
+    lights.appendChild(d);
+  }
+  const snow=document.getElementById('snow');
+  for(let i=0;i<70;i++){
+    const s=document.createElement('i'), size=2+Math.random()*4;
+    s.style.width=s.style.height=size+'px';
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(6+Math.random()*8)+'s';
+    s.style.animationDelay=(-Math.random()*10)+'s';
+    snow.appendChild(s);
+  }
+</script>
+</body>
+</html>
